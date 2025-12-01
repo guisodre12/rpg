@@ -1,0 +1,93 @@
+using System;
+
+public abstract class Personagem
+{
+    public string Nome { get; }
+    public int X { get; private set; }
+    public int Y { get; private set; }
+
+    protected Personagem(string nome, int x = 0, int y = 0)
+    {
+        Nome = nome;
+        X = x;
+        Y = y;
+    }
+
+    public void Mover(string comando)
+    {
+        int dx = 0;
+        int dy = 0;
+
+        switch (comando.ToLower())
+        {
+            case "cima":
+                dy = -1;
+                break;
+            case "baixo":
+                dy = 1;
+                break;
+            case "esquerda":
+                dx = -1;
+                break;
+            case "direita":
+                dx = 1;
+                break;
+            default:
+                dx = 0;
+                dy = 0;
+                break;
+        }
+
+        X = Math.Clamp(X + dx, 0, 9);
+        Y = Math.Clamp(Y + dy, 0, 9);
+    }
+
+    public virtual void AçãoEspecial() { }
+
+    public override string ToString() => $"{Nome}: ({X}, {Y})";
+}
+
+// Subclasses
+public class Guerreiro : Personagem
+{
+    public Guerreiro(string nome, int x, int y) : base(nome, x, y) { }
+
+    public override void AçãoEspecial()
+    {
+        Console.WriteLine($"{Nome} grita: AAAAAAAAAAGH!!!");
+    }
+}
+
+public class Mago : Personagem
+{
+    public Mago(string nome, int x, int y) : base(nome, x, y) { }
+
+    public override void AçãoEspecial()
+    {
+        Console.WriteLine("exmeplo");
+    }
+}
+
+public class Arqueiro : Personagem
+{
+    public Arqueiro(string nome, int x, int y) : base(nome, x, y) { }
+
+    public override void AçãoEspecial()
+    {
+        Console.WriteLine("exemplo");
+    }
+}
+
+// Programa 
+class Program
+{
+    static void Main()
+    {
+        Personagem[] personagens = new Personagem[]
+        {
+            new Guerreiro("Guerreiro", 5, 5),
+            new Mago("Mago", 3, 3),
+            new Arqueiro("Arqueiro", 7, 7)
+        };
+    }
+}
